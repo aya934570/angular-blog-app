@@ -1,0 +1,26 @@
+<div class="container mt-4">
+  @if (selectedPost()) {
+    <h2>{{ selectedPost()!.title }}</h2>
+    <p>{{ selectedPost()!.body }}</p>
+
+    @if (author()) {
+      <p><strong>Author:</strong> {{ author()!.name }} ({{ author()!.email }})</p>
+    }
+
+    <h4>Comments</h4>
+    @if (comments().length === 0) {
+      <p>No Comments Found</p>
+    } @else {
+      @for (c of comments(); track c.id) {
+        <div class="card mb-2">
+          <div class="card-body">
+            <h6 class="card-title">{{ c.name }}</h6>
+            <p class="card-text">{{ c.body }}</p>
+          </div>
+        </div>
+      }
+    }
+  } @else {
+    <p>Loading...</p>
+  }
+</div>

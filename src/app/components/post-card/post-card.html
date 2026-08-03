@@ -1,0 +1,13 @@
+<div class="card mb-3" [class.border-danger]="isLongPost">
+  <div class="card-body">
+    <h5 class="card-title">{{ post.title }}</h5>
+    <p class="card-text">{{ shortBody }}</p>
+    @if (isLongPost) {
+      <span class="badge bg-warning text-dark mb-2">Long Post</span>
+    }
+    <div>
+      <a [routerLink]="['/posts', post.id]" class="btn btn-primary btn-sm">View Details</a>
+      <button type="button" class="btn btn-danger btn-sm" (click)="onDelete()">Delete</button>
+    </div>
+  </div>
+</div>

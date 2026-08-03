@@ -1,0 +1,36 @@
+<div class="container mt-4">
+  <h2>Posts</h2>
+  <p>Total Posts: {{ totalPosts() }}</p>
+  <p>Displayed After Filtering: {{ filteredCount() }}</p>
+
+  <div class="row mb-3">
+    <div class="col-md-6 mb-2">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search by title..."
+        (input)="onSearchChange($any($event.target).value)"
+      />
+    </div>
+    <div class="col-md-6">
+      <select class="form-select" (change)="onUserFilterChange($any($event.target).value)">
+        <option value="">All Users</option>
+        @for (u of users(); track u.id) {
+          <option [value]="u.id">{{ u.name }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <p>Loading posts...</p>
+  } @else if (filteredPosts().length === 0) {
+    <p>No Posts Found</p>
+  } @else {
+    <div class="loaded">
+      @for (post of filteredPosts(); track post.id) {
+        <app-post-card [post]="post" (delete)="onDeletePost($event)"></app-post-card>
+      }
+    </div>
+  }
+</div>
